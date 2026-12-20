@@ -13,7 +13,7 @@ Queue: issues on the forge (`docs/forge.md`). Authority: `docs/project.md`. Neve
 
 ## What CI checks
 
-TODO: the required check's exact name, what it runs, and the one local command that runs the same thing.
+`.github/workflows/verify.yml` (required-check name per forge: `docs/project.md`) runs, on every pull request: the ADR citation check, its self-tests, and `sh scripts/verify`. Locally, the same three commands. TODO: what `scripts/verify` runs once configured.
 
 ## Land it
 
@@ -24,7 +24,7 @@ TODO: the required check's exact name, what it runs, and the one local command t
 
 ## CI-enforced rules (validator named)
 
-- ADRs cite no issue or pull-request numbers, forge URLs, or `GH-N`: `scripts/validate-adr-refs.py --root .` (findings name file, line, token, and the expected form).
+- ADRs cite no issue or pull-request references in the forms `#N`, `GH-N`, `issue N`, `PR N`, `pull request N`, `/issues/N`, `/pull/N`, `/pulls/N`, `!N`: `scripts/validate-adr-refs.py --root .` (findings name file, line, token, and the expected form). Other forge URLs and legacy queue IDs: review only.
 - TODO: further project rules, one line each with the check that enforces it, and the first failures a typical change hits.
 
 ## Review-expected (no validator; a reviewer will ask)

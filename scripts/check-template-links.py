@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Template self-check: every Markdown link and backticked repository path in the template's docs resolves.
+"""Template self-check: inline and reference-style Markdown links, and backticked repository paths, resolve.
 
 Runs in the template repository's own CI only (.github/workflows/verify.yml). Placeholder paths (NNNN, YYYY,
 <...>, fictional examples) and paths the docs name on purpose without shipping them are exempt below.
-Exit 0 = all resolve; 2 = a missing target or no Markdown files found. Stdlib only.
+Not checked: anchors, `§ Section` references, HTML links. Paths with a placeholder segment (NNNN, YYYYMMDD-..., EX-1) are
+exempt, so a typo inside one goes unnoticed. Exit 0 = all resolve; 2 = a missing target, a target
+outside the root, or no Markdown files found. Stdlib only.
 
     python3 scripts/check-template-links.py [--root DIR]
 """
@@ -12,9 +14,11 @@ import re
 import sys
 from pathlib import Path
 
-LINK_RE = re.compile(r"\]\(([^)#\s]+)")
-PATH_RE = re.compile(r"`((?:docs|templates|plans|scripts|\.claude|\.github)/[^`\s*<]+)`")
-PLACEHOLDERS = ("NNNN", "YYYY", "EX-1")
+LINK_RE = re.compile(r"\]\(<?([^)#\s>]+)")
+REF_RE = re.compile(r"^\s*\[[^\]]+\]:\s*<?([^\s#>]+)", re.MULTILINE)
+PATH_RE = re.compile(r"`((?:docs|templates|plans|scripts|examples|\.claude|\.github)/[^`\s*<]+|[A-Z][A-Z0-9_-]*\.md)`")
+LINE_SUFFIX_RE = re.compile(r":\d+(?:@\w+)?$")
+PLACEHOLDER_RE = re.compile(r"(?:^|/)(?:NNNN|YYYYMMDD-[^/]*|EX-1)(?:[./-]|$)")
 # Named in the docs on purpose, not shipped: a project creates them.
 NOT_SHIPPED = {".claude/settings.json", "docs/archive/BACKLOG.md", "docs/adr/.adr-refs-cutoff"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
@@ -26,18 +30,24 @@ def check(root):
     missing = []
     for p in sorted(files):
         text = p.read_text(encoding="utf-8")
-        for m in LINK_RE.finditer(text):
-            target = m.group(1)
+        rel = p.relative_to(root)
+        targets = [("link", m.group(1)) for m in LINK_RE.finditer(text)]
+        targets += [("link", m.group(1)) for m in REF_RE.finditer(text)]
+        for kind, target in targets:
             if target.startswith(("http://", "https://", "mailto:")):
                 continue
-            if not (p.parent / target).exists():
-                missing.append((p.relative_to(root), "link", target))
+            base = root if target.startswith("/") else p.parent
+            resolved = (base / target.lstrip("/")).resolve()
+            if root not in resolved.parents and resolved != root:
+                missing.append((rel, kind, target + " (outside the root)"))
+            elif not resolved.exists():
+                missing.append((rel, kind, target))
         for m in PATH_RE.finditer(text):
-            target = m.group(1)
-            if any(x in target for x in PLACEHOLDERS) or target in NOT_SHIPPED:
+            target = LINE_SUFFIX_RE.sub("", m.group(1))
+            if PLACEHOLDER_RE.search(target) or target in NOT_SHIPPED:
                 continue
             if not (root / target).exists():
-                missing.append((p.relative_to(root), "path", target))
+                missing.append((rel, "path", target))
     return files, missing
 
 

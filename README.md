@@ -7,11 +7,9 @@ Start small: an implementer and an independent reviewer are often enough. Add an
 ## Start here
 
 1. Give your agent [START-HERE.md](START-HERE.md) to adopt this in a fresh or existing project. It contains a paste-ready prompt and the adaptation procedure.
-2. For a fresh repo, fill in [project configuration](docs/project.md) and [requirements](docs/requirements.md). For an existing repo, merge the useful parts into its established records using the adoption guide.
-3. Adapt [AGENTS.md](AGENTS.md); choose who accepts decisions and who authorizes integration.
-4. For a fresh repo, configure real checks in [scripts/verify](scripts/verify). It deliberately exits unsuccessfully until configured. Preserve existing verification when adopting.
-5. Set up the forge per [docs/forge.md](docs/forge.md) (labels, queue-guide issue, branch protection), then file the first issue: configuring this starter (fill in `docs/project.md` and `docs/contributing.md`, replace sample requirements, configure `scripts/verify`, delete optional parts not adopted).
-6. Choose a license before publishing this as a reusable public template.
+2. Set up the forge per [docs/forge.md](docs/forge.md): labels, queue-guide issue, branch protection, and on Forgejo a runner.
+3. File the first issue, configuring this starter, and work it like any other: fill in [project configuration](docs/project.md), [contributing](docs/contributing.md), and [requirements](docs/requirements.md); adapt [AGENTS.md](AGENTS.md) (who accepts decisions, who authorizes integration); configure real checks in [scripts/verify](scripts/verify), which deliberately fails, keeping CI red, until configured; delete optional parts not adopted. Deleting `docs/adr/` means deleting the ADR steps in `.github/workflows/verify.yml` too, or CI fails. For an existing repo, merge the useful parts into its established records using the adoption guide and preserve its verification.
+4. Choose a license before publishing this as a reusable public template.
 
 Use this as a normal repository with a working tree. Git's `--bare` repository mode is a different thing and is unnecessary here. The starter contains no application code or chosen license.
 

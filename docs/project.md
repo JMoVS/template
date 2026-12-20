@@ -15,7 +15,7 @@ Fill this in before implementation. Unknown configuration must not be reported a
 | Forge | TODO: GitHub or Forgejo; host; owner/name |
 | Forge helper (issues, pull requests, check status, merge) | TODO: `gh`, or the Forgejo API helper; credential source |
 | Queue guide issue | TODO: number of the pinned issue |
-| Required check | `Repository checks` (`.github/workflows/verify.yml`); runner label on Forgejo: TODO |
+| Required check | `.github/workflows/verify.yml`: GitHub `Repository checks`; Forgejo `Repository checks / Repository checks (pull_request)`, runner label TODO |
 | Target integration branch | TODO |
 | ADR acceptance authority | TODO: person or explicitly delegated role |
 | Commit / integration / publication authority | TODO |

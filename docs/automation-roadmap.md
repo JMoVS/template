@@ -14,7 +14,7 @@ Add machinery only after the manual records prove useful, and only where an agen
 10. **Drift report.** Surface accepted ADR obligations that no test, evidence row, or work item cites, implementation records that contradict remaining work, stale evidence, and completed work with missing integration records.
 11. **Computed implementation state.** One compiler-checked symbol or test tag per obligation ID; tests that cover an obligation carry its tag. A deleted or renamed obligation then breaks the build wherever it is cited, and the record's value can be computed instead of written by hand. A tag is a claim, not proof: the obligation's own mutation stays the evidence.
 
-Choose schemas, identity and provenance mechanisms, and forge helpers in the consuming project. This package ships one CI workflow (ADR citation check, its self-tests, `scripts/verify`) and the ADR citation validator; it provides no other validator, hook, issue synchronization, self-hash receipt mechanism, or automatic semantic proof.
+Choose schemas, identity and provenance mechanisms, and forge helpers in the consuming project. This package ships one CI workflow (ADR citation check, its self-tests, `scripts/verify`), the ADR citation validator, and the template's own link check; it provides no other validator, hook, issue synchronization, self-hash receipt mechanism, or automatic semantic proof.
 
 ## Designs proven in use
 

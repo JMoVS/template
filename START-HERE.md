@@ -15,7 +15,7 @@ Replace the location before sending. If you share only the single Markdown editi
 | Shared working contract | Harnesses and sessions follow different rules | One short canonical document; thin adapters |
 | Requirements | Plausible code misses the actual outcome | A few observable obligations |
 | ADRs | Consequential choices get rediscovered or silently changed | Decisions with reasons and stable obligation IDs |
-| One work queue | Tasks drift among files, plans, and issues | Keep the project's existing authoritative queue |
+| One work queue | Tasks drift among files, plans, and issues | Issues on the project's forge |
 | Bounded role briefs | Delegation loses scope, context, or ownership | Clear implementer and independent reviewer assignments |
 | Plans and evidence | Long sessions lose remaining work and verification context | One active plan only when needed |
 | Completion accounting | Accepted decisions are mistaken for delivered behavior | One implementation record per ADR; evidence in tests, ledger rows, and Git history |
@@ -33,7 +33,7 @@ Map existing artifacts to the jobs above. Identify actual gaps: missing decision
 
 ### 2. Resolve the minimum configuration
 
-For an existing project, reuse established commands, IDs, decision authority, queue, and definition of completion. Verify them from the project rather than guessing. For a fresh project, create a concise project configuration covering purpose, stack, checks, queue, decision/integration authority, and meaning of shipped.
+For an existing project, reuse established commands, IDs, decision authority, issue tracker, and definition of completion. Verify them from the project rather than guessing. For a fresh project, create a concise project configuration covering purpose, stack, checks, queue, decision/integration authority, and meaning of shipped.
 
 Proceed with reversible documentation changes supported by the request. Ask the user when an unresolved decision would change scope, authority, the authoritative queue, or consequential policy. Continue independent work while waiting. Leave unknowns visibly unconfigured; do not invent an accepted ADR, passing test result, or release history.
 
@@ -46,7 +46,7 @@ Default first adoption: a short shared contract and one real scoped work item. K
 - For an initial traceability pilot, inspect one active item and its relevant ADR obligations. Create that ADR's implementation record from verified code and tests, point its Implementation line at it, leave unknown as unknown, and have the work item cite the obligations it covers. Migrate other ADRs lazily, each at its next edit, by moving state sentences verbatim into the record. If adopting `scripts/validate-adr-refs.py` over existing ADRs, write the adoption commit into `docs/adr/.adr-refs-cutoff` so older lines stay legacy until edited. Put a broader audit in the existing queue if needed.
 - For a fresh repo, the coordinator may configure the starter directly in the initial directory, without concurrent modifying agents. Establish Git history under the user's authorization before delegating work that requires separate worktrees. Use templates with real project values; keep fictional examples outside the active queue.
 - Preserve real build/test commands. The provided scripts/verify is an intentionally failing sentinel for an unconfigured fresh project: never replace working verification with it. Wrap existing commands only when useful and preserve their failure status.
-- The queue is the forge's issue tracker (`docs/forge.md`). A project still on a file queue migrates once and freezes the file as `docs/archive/BACKLOG.md`. Forge setup (labels, branch protection, queue-guide issue) changes hosted settings: draft it and apply only with the user's authorization. Store offline scope snapshots and execution notes with explicit pending reconciliation.
+- The queue is the forge's issue tracker (`docs/forge.md`). A project still on a file queue migrates once, with the user's authorization, and freezes the file as `docs/archive/BACKLOG.md`. Forge setup (labels, branch protection, queue-guide issue) changes hosted settings: draft it and apply only with the user's authorization. Store offline scope snapshots and execution notes with explicit pending reconciliation.
 - Add a contributor guide only if people or other harnesses contribute. Add harness adapters only for tools the user uses. If adopting the supplied Claude wrappers, confirm their instruction paths, worktree support, and actual model selection. Do not overwrite custom agents with the same names.
 - Keep active implementation work isolated under the project's conventions. Do not run destructive experiments in an existing working tree or disturb unrelated changes.
 

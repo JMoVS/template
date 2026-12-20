@@ -89,7 +89,7 @@ Forge issues are the queue; setup, labels, and platform differences are in `docs
 4. **Verify** the merged candidate with the project's full verification on a clean tree. Read the counts.
 5. **Push** (never force) and open the pull request (the forge fills in `.github/pull_request_template.md`).
 6. **Wait** for the required check on that exact head, in the background. Never merge past a red check.
-7. **Merge** with an ordinary merge pinned to the checked head commit ID, by whoever holds merge authority, requesting remote branch deletion explicitly. A moved head means re-sync, never retry with another ID.
+7. **Merge** with an ordinary merge pinned to the checked head commit ID, by whoever holds merge authority, requesting remote branch deletion explicitly (`docs/forge.md` § Platform differences). A moved head means re-sync, never retry with another ID.
 8. **Verify**: the merge commit exists; each referenced issue's state matches the intent (do not trust the keyword); the remote branch is deleted.
 9. **Primary checkout**: fast-forward only if it is on the target branch, clean, and idle; otherwise skip and say why.
 10. **Clean up** (below), then report: pull request, merge commit, issue states, cleanup done and retained with reasons.
