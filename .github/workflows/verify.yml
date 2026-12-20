@@ -1,0 +1,39 @@
+# Required check for pull requests. Runs on GitHub Actions and, from .github/workflows when no
+# .forgejo/workflows exists, on Forgejo Actions (docs/forge.md § Setup: runner label, python3 and git).
+# The required-check name depends on the workflow name and the job name; keep both stable.
+name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main]  # the integration branch named in docs/project.md
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Repository checks
+    runs-on: ubuntu-latest  # Forgejo: a label your runner offers
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: ADR citations
+        run: python3 scripts/validate-adr-refs.py --root "$PWD"
+      - name: Validator self-tests
+        run: python3 -m unittest scripts/test_validate_adr_refs.py
+      - name: Template links and paths
+        # The template repository's own checks; a repository made from the template skips them.
+        if: github.repository == 'JMoVS/template'
+        run: python3 scripts/check-template-links.py --root "$PWD"
+      - name: Template placeholder guard
+        # The template keeps scripts/verify failing and the Verify step gated exactly as below, so every
+        # repository made from it runs scripts/verify and stays red until it is configured.
+        if: github.repository == 'JMoVS/template'
+        run: |
+          if sh scripts/verify; then echo "scripts/verify must fail in the template" >&2; exit 1; fi
+          grep -qxF "        if: github.repository != 'JMoVS/template'" .github/workflows/verify.yml
+          test "$(grep -c '^ *if: github\.repository != ' .github/workflows/verify.yml)" = 1
+      - name: Verify
+        # Skipped only in the template repository, whose scripts/verify is the intentionally failing
+        # placeholder. Every repository made from the template runs it: red until configured.
+        if: github.repository != 'JMoVS/template'
+        run: sh scripts/verify

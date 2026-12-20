@@ -1,3 +1,3 @@
 # Active plans
 
-Keep plans here only while they describe active work. Create from `templates/plan.md`; use stable work IDs in the filename. Archive under `plans/archive/` when the project's completion rule is satisfied. Archived plans provide durable context after active backlog headings disappear.
+Active slices only. Name files `YYYYMMDD-<component>-impl.md` from `templates/plan.md`, and `YYYYMMDD-<component>-testspec.md` from `templates/test-spec.md` when an independent test specification is owed. A plan cites the requirements and ADR pins it implements and does not relitigate design. Move it to `plans/archive/` in the pull request that completes it; archived plans keep durable context after the work item closes.

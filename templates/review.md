@@ -1,18 +1,23 @@
-# Review — WL-NNN
+# Review — WORK-ID
 
-Reviewer identity / role: ...
+Reviewer role and starting lens: ...
 Actual model/version and reasoning setting, provenance or unverified: ...
 Implementation independence: ...
 Base / candidate revision and clean or modified state: ...
-Requirements and ADR obligations inspected: ...
+Requirements and ADR pins inspected: ...
+Coordinator reports read (verification, probe replay, census): ...
 
 ## Findings
 
-Severity; location; triggering condition; impact; supporting evidence. Or 'no findings in the reviewed scope'.
+**Blocking / Should-fix / Nit**: location; triggering condition; impact; evidence (mutation, evidence row). Or "no blocking issues" stated explicitly.
 
 ## Verification
 
-Commands, environment, counts, skips, and results. If applicable: defect/mutation, expected failure, actual failure, and confirmation experiment changes were removed.
+Self-devised mutations: site, mutation, expected failure, actual failure, reverted. Census symbols added. Tests rejected for missing (a)–(d).
+
+## Lens tally (dual review)
+
+lens=... · findings B/S/N · lens-only=IDs or none.
 
 ## Limits and outcome
 

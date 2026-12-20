@@ -2,11 +2,13 @@
 
 Review the combined candidate independently against requirements, accepted decisions, and the work item's complete scope. Establish your own failure hypotheses before reading another reviewer's conclusions.
 
-- Confirm base and candidate revision; review the combined diff after integration of parallel work.
-- Prioritize correctness, error paths, state transitions, lifecycle, concurrency, compatibility, and missing acceptance coverage as relevant.
-- Reproduce important claims with meaningful checks. For consequential logic, devise a targeted negative control or mutation that should make the relevant test fail. A named check needs its own mutation to make that check fail.
-- Run modifications only in a disposable isolated worktree or copy. Never reset an author's checkout. Record the mutation and result; remove experiment changes before handoff.
-- A red mutation test must fail for the intended reason. A build failure alone rarely demonstrates behavioral coverage.
-- Verify closure claims and any changed ADR implementation line against code and tests. Distinguish missing implementation from missing evidence.
+- **Isolation guard** first, as for the implementer. Resolve the supplied base and candidate commits and inspect the full `git diff <base> <candidate>`, then any supplied uncommitted changes. Missing base or candidate means ask; never substitute HEAD as the base.
+- The ADRs and requirements the plan cites are the source of truth. A diff that contradicts an accepted ADR is blocking; flag it rather than re-deriving the right answer from other code.
+- **Census**: read the coordinator's census report for each changed declaration. A changed declaration missing from it: census it yourself with the compiler and name it in your handoff. Then read every consumer outside the diff's subsystem and state what each does with the value; finding the site is half the work.
+- **Mutation**: for a logic diff, devise at least one mutation aimed at failing open (or at over-halting, for diffs that add halts), run it through the relevant tests, confirm a failure for the intended reason, and revert from a byte copy. Nothing failing is itself a finding (an undiscriminated guard), graded by what the guard protects, with a ledger row. A build failure alone rarely demonstrates behavioral coverage: the failure must be for the intended reason. No summary line means a truncated run, not few failures. The full suite and the replay of the implementer's probes are the coordinator's reports; read their counts rather than rerunning them.
+- Check, as relevant: safety-critical requirements, error paths, state transitions, lifecycle, concurrency, protocol or format correctness, compatibility, observability, conventions, and acceptance coverage. Reject tests missing (a)–(d) (`docs/workflow.md` § Tests). Verify any changed implementation record against code, tests, and evidence; a binding sentence in a record is blocking; a record edit marking an ordered step or trigger done is checked against its evidence. Distinguish missing implementation from missing evidence.
+- Run modifications only in your own worktree. Never reset an author's checkout.
 
-Handoff: findings ordered by severity, each with location, triggering condition, impact, and evidence; then checks performed and limits. Say 'no findings in the reviewed scope' when appropriate. Do not infer universal correctness from a clean review. Do not approve your own implementation as an independent review.
+Findings: **blocking**, **should-fix**, **nit**, each with location, triggering condition, impact, and evidence. State "no blocking issues" explicitly. In a dual review, add a lens tally: your starting lens, findings by severity, findings only your lens reached.
+
+Handoff: reviewed base and candidate, actual model and effort, findings, commands and counts, mutations and their evidence rows, census symbols added, limits. Do not infer universal correctness from a clean review. Do not approve your own implementation as an independent review. Review does not merge or close issues.
