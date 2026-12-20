@@ -1,0 +1,27 @@
+{
+  "id": "ITEM-SHORT-NAME-CONTROL",
+  "kind": "control | probe | finding",
+  "date": "YYYY-MM-DD",
+  "treeSha": "full 40-character output of git rev-parse HEAD",
+  "isolation": "Which worktree, at which base and candidate; clean before and after.",
+  "site": {
+    "file": "path/to/mutated/file"
+  },
+  "subject": "Obligation or finding under test, by ID.",
+  "mutation": {
+    "old": "exact text replaced",
+    "new": "exact replacement text"
+  },
+  "direction": "The failure the mutation should cause (fail-open, over-halting, ...).",
+  "test": "Exact command run, with filters.",
+  "result": {
+    "verdict": "CAUGHT | NOT-CAUGHT | TRUNCATED | VOID",
+    "summaryLine": "The runner's summary line, quoted, with counts."
+  },
+  "summaryLinePresent": true,
+  "supportsClaim": "The one claim this row supports, bounded to this tree.",
+  "citedBy": [
+    "ADR-NNNN XY-1",
+    "docs/adr/impl/NNNN.md"
+  ]
+}

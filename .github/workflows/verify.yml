@@ -1,0 +1,22 @@
+# Required check for pull requests. Works on GitHub Actions and, from .github/workflows
+# when no .forgejo/workflows exists, on Forgejo Actions. Forgejo: set runs-on to a label
+# your runner offers. Keep the job name stable: branch protection requires it by name.
+name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ADR citations
+        run: python3 scripts/validate-adr-refs.py --root "$PWD"
+      - name: Validator self-tests
+        run: python3 -m unittest scripts/test_validate_adr_refs.py
+      - name: Verify
+        run: sh scripts/verify
