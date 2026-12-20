@@ -32,6 +32,6 @@ Use this as a normal repository with a working tree. Git's `--bare` repository m
 | [Harness adapters](docs/harnesses.md) | Claude Code wrappers, commands, hooks; other harnesses |
 | [Automation roadmap](docs/automation-roadmap.md) | Proposed checks, explicitly unimplemented |
 
-The structure is distilled from a long-running agent-developed project and generalized. The generalized templates are a starting design, not a claim that every coding agent follows them reliably. This package supplies instructions and examples; it ships one validator (ADR citations, run in CI) and does not implement other validators, hooks, backlog synchronization, model attestation, or merge gates.
+The structure is distilled from a long-running agent-developed project and generalized. The generalized templates are a starting design, not a claim that every coding agent follows them reliably. This package supplies instructions and examples; it ships one validator (ADR citations, run in CI), plus `scripts/check-template-links.py`, which checks this template's own docs and runs only in this repository; adopters may delete it. It does not implement other validators, hooks, backlog synchronization, model attestation, or merge gates.
 
 For sharing, start with the adoption guide and worked example. Use this repository as a template for fresh projects, or point an agent at START-HERE.md to adapt the workflow to an existing project. The workflow assumes a forge, GitHub or Forgejo, whose issues are the work queue.

@@ -18,5 +18,12 @@ jobs:
         run: python3 scripts/validate-adr-refs.py --root "$PWD"
       - name: Validator self-tests
         run: python3 -m unittest scripts/test_validate_adr_refs.py
+      - name: Template links and paths
+        # The template repository's own check; a repository made from the template skips it.
+        if: github.repository == 'JMoVS/template'
+        run: python3 scripts/check-template-links.py --root "$PWD"
       - name: Verify
+        # Skipped only in the template repository, whose scripts/verify is the intentionally failing
+        # placeholder. Every repository made from the template runs it: red until configured.
+        if: github.repository != 'JMoVS/template'
         run: sh scripts/verify
